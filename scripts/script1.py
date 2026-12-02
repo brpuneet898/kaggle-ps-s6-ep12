@@ -130,3 +130,34 @@ out = ROOT / "submission-csvs" / ("submission1_quick.csv" if args.quick else "su
 out.parent.mkdir(exist_ok=True)
 pd.DataFrame({"id": test["id"], "attrition": pred}).to_csv(out, index=False)
 print("saved", out)
+
+
+# train (699689, 29), test (299867, 28), missing 0/0
+# attrition rate: 0.1779
+# Correlation with target (top):
+# engagement_score          -0.379
+# burnout_score              0.377
+# manager_support_score     -0.290
+# work_life_balance_score   -0.250
+# overtime_hours_per_week    0.241
+# performance_rating        -0.190
+# salary_hike_pct           -0.169
+# years_since_promotion      0.122
+# perceived_ai_job_risk      0.106
+# commute_minutes            0.102
+# Attrition rate by work_mode:
+#  work_mode
+# Hybrid    0.171
+# Onsite    0.238
+# Remote    0.113
+# features: 41
+# best tuned holdout AUC 0.83625  params {'num_leaves': 5, 'min_child_samples': 425, 'feature_fraction': 0.43261813717739855, 'bagging_fraction': 0.8765848495996278, 'lambda_l1': 4.974844128852933, 'lambda_l2': 0.004520175822893162, 'cat_smooth': 3.5994099048639923, 'cat_l2': 2.510031750638425, 'min_data_per_group': 770}
+# fold 0: lgbm 0.83595  logreg 0.83144
+# fold 1: lgbm 0.83648  logreg 0.83169
+# fold 2: lgbm 0.83505  logreg 0.83049
+# fold 3: lgbm 0.83665  logreg 0.83182
+# fold 4: lgbm 0.83568  logreg 0.83101
+# OOF AUC  lgbm 0.83596  logreg 0.83129
+# blend weight (lgbm) 1.00 -> OOF AUC 0.83596
+
+## Kaggle Score - 0.83724
