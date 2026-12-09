@@ -213,3 +213,33 @@ out = ROOT / "submission-csvs" / ("submission2_quick.csv" if args.quick else "su
 out.parent.mkdir(exist_ok=True)
 pd.DataFrame({"id": test["id"].values, "attrition": pred}).to_csv(out, index=False)
 print("saved", out)
+
+
+# train (699689, 29) test (299867, 28) rate 0.1779 | catboost=True xgboost=True
+# features: 50
+# LGBM tuned hold-out AUC 0.83635  {'num_leaves': 3, 'min_child_samples': 321, 'feature_fraction': 0.3660623820296677, 'bagging_fraction': 0.8163113292034231, 'lambda_l1': 0.029136271275829344, 'lambda_l2': 0.0021914033756556643, 'cat_smooth': 77.14259357057202, 'cat_l2': 81.80768694203869, 'min_data_per_group': 948}
+# fold 0 lgb        AUC 0.83594
+# fold 0 spline_lr  AUC 0.83310
+# fold 0 cat        AUC 0.83565
+# fold 0 xgb        AUC 0.83581
+# fold 1 lgb        AUC 0.83641
+# fold 1 spline_lr  AUC 0.83398
+# fold 1 cat        AUC 0.83620
+# fold 1 xgb        AUC 0.83639
+# fold 2 lgb        AUC 0.83517
+# fold 2 spline_lr  AUC 0.83244
+# fold 2 cat        AUC 0.83486
+# fold 2 xgb        AUC 0.83512
+# fold 3 lgb        AUC 0.83663
+# fold 3 spline_lr  AUC 0.83379
+# fold 3 cat        AUC 0.83618
+# fold 3 xgb        AUC 0.83651
+# fold 4 lgb        AUC 0.83583
+# fold 4 spline_lr  AUC 0.83311
+# fold 4 cat        AUC 0.83557
+# fold 4 xgb        AUC 0.83572
+# OOF AUC: {'lgb': 0.83599, 'spline_lr': 0.83328, 'cat': 0.83568, 'xgb': 0.83591}
+# blend weights: {'lgb': np.float64(0.381), 'spline_lr': np.float64(0.0), 'cat': np.float64(0.24), 'xgb': np.float64(0.378)}
+# blend OOF AUC 0.83614  (best single lgb: 0.83599)
+
+## Kaggle Score - 0.83734
